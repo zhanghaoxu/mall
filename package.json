@@ -1,0 +1,27 @@
+{
+  "name": "mall",
+  "version": "1.0.0",
+  "description": "A simple e-commerce application with frontend and backend",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start:frontend": "npm run start --workspace=packages/frontend",
+    "start:backend": "npm run start --workspace=packages/backend",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "keywords": [
+    "e-commerce",
+    "monorepo",
+    "react",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
