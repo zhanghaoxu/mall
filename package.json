@@ -7,11 +7,41 @@
     "packages/*"
   ],
   "scripts": {
+    "start": "node scripts/start-prod.js",
     "start:frontend": "npm run start --workspace=packages/frontend",
     "start:backend": "npm run start --workspace=packages/backend",
-    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "dev": "node scripts/dev.js",
+    "dev:concurrent": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
     "build": "npm run build --workspaces",
-    "test": "npm run test --workspaces"
+    "test": "npm run test --workspaces",
+    "changeset": "changeset",
+    "changeset:interactive": "node scripts/create-changeset.js",
+    "version": "changeset version",
+    "release": "node scripts/release.js",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "clean": "rimraf node_modules **/*/node_modules **/*/dist",
+    "create-package": "node scripts/create-package.js",
+    "dev:shared": "npm run dev --workspace=packages/shared",
+    "dev:backend": "npm run dev --workspace=packages/backend",
+    "dev:frontend": "npm run dev --workspace=packages/frontend",
+    "setup": "node scripts/setup-dev.js",
+    "setup:git-hooks": "node scripts/setup-git-hooks.js",
+    "setup:db": "node scripts/setup-db.js",
+    "seed": "npm run seed --workspace=@mall/backend",
+    "seed:dev": "npm run seed:dev --workspace=@mall/backend",
+    "deploy": "node scripts/deploy.js",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up",
+    "docker:dev:build": "docker-compose -f docker-compose.dev.yml up --build",
+    "docker:dev:down": "docker-compose -f docker-compose.dev.yml down",
+    "docker:dev:logs": "docker-compose -f docker-compose.dev.yml logs -f",
+    "docker:dev:interactive": "node scripts/docker-dev.js",
+    "docker:prod": "docker-compose up",
+    "docker:prod:build": "docker-compose up --build",
+    "docker:prod:down": "docker-compose down",
+    "docker:prod:logs": "docker-compose logs -f",
+    "docker:prod:interactive": "node scripts/docker-prod.js",
+    "postinstall": "npm run setup"
   },
   "keywords": [
     "e-commerce",
@@ -22,6 +52,10 @@
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "concurrently": "^8.2.2"
+    "@changesets/cli": "^2.27.1",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5",
+    "rimraf": "^5.0.5"
   }
 }

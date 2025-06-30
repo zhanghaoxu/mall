@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mall-mongodb-dev
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data_dev:/data/db
+    networks:
+      - mall-network-dev
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: packages/backend/Dockerfile.dev
+    container_name: mall-backend-dev
+    ports:
+      - "12001:12001"
+    depends_on:
+      - mongodb
+    environment:
+      - NODE_ENV=development
+      - PORT=12001
+      - MONGODB_URI=mongodb://mongodb:27017/mall
+      - JWT_SECRET=dev_jwt_secret
+    volumes:
+      - ./packages/shared:/app/packages/shared
+      - ./packages/backend:/app/packages/backend
+      - /app/packages/shared/node_modules
+      - /app/packages/backend/node_modules
+    networks:
+      - mall-network-dev
+    restart: unless-stopped
+    command: npm run dev --workspace=packages/backend
+
+  frontend:
+    build:
+      context: .
+      dockerfile: packages/frontend/Dockerfile.dev
+    container_name: mall-frontend-dev
+    ports:
+      - "12000:12000"
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:12001/api
+    volumes:
+      - ./packages/shared:/app/packages/shared
+      - ./packages/frontend:/app/packages/frontend
+      - /app/packages/shared/node_modules
+      - /app/packages/frontend/node_modules
+    networks:
+      - mall-network-dev
+    restart: unless-stopped
+    command: npm run dev --workspace=packages/frontend
+
+networks:
+  mall-network-dev:
+    driver: bridge
+
+volumes:
+  mongodb_data_dev:

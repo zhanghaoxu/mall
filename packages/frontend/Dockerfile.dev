@@ -1,0 +1,21 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package.json files
+COPY package.json ./
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/frontend/package.json ./packages/frontend/
+
+# Install dependencies
+RUN npm install --workspace=packages/shared --workspace=packages/frontend
+
+# Set environment variables
+ENV NODE_ENV=development
+ENV VITE_API_URL=http://localhost:12001/api
+
+# Expose the port
+EXPOSE 12000
+
+# Start the application in development mode
+CMD ["npm", "run", "dev", "--workspace=packages/frontend"]

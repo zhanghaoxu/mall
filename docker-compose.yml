@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mall-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - mall-network
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: packages/backend/Dockerfile
+    container_name: mall-backend
+    ports:
+      - "12001:12001"
+    depends_on:
+      - mongodb
+    environment:
+      - NODE_ENV=production
+      - PORT=12001
+      - MONGODB_URI=mongodb://mongodb:27017/mall
+      - JWT_SECRET=your_jwt_secret
+    networks:
+      - mall-network
+    restart: unless-stopped
+
+networks:
+  mall-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

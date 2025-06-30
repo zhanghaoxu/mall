@@ -1,0 +1,22 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Copy package.json files
+COPY package.json ./
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/backend/package.json ./packages/backend/
+
+# Install dependencies
+RUN npm install --workspace=packages/shared --workspace=packages/backend
+
+# Set environment variables
+ENV NODE_ENV=development
+ENV PORT=12001
+ENV MONGODB_URI=mongodb://mongodb:27017/mall
+
+# Expose the port
+EXPOSE 12001
+
+# Start the application in development mode
+CMD ["npm", "run", "dev", "--workspace=packages/backend"]

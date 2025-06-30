@@ -1,0 +1,57 @@
+{
+  "folders": [
+    {
+      "name": "✨ mall (root)",
+      "path": "."
+    },
+    {
+      "name": "📦 shared",
+      "path": "packages/shared"
+    },
+    {
+      "name": "🖥️ frontend",
+      "path": "packages/frontend"
+    },
+    {
+      "name": "🔌 backend",
+      "path": "packages/backend"
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "eslint.workingDirectories": [
+      {
+        "pattern": "./packages/*/"
+      }
+    ],
+    "typescript.tsdk": "node_modules/typescript/lib",
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/build": true,
+      "**/.changeset": true
+    },
+    "files.exclude": {
+      "**/.git": true,
+      "**/.DS_Store": true,
+      "**/node_modules": true,
+      "**/dist": false,
+      "**/build": false
+    },
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "javascript.preferences.importModuleSpecifier": "relative"
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "mikestead.dotenv",
+      "ms-vscode.vscode-typescript-next",
+      "streetsidesoftware.code-spell-checker"
+    ]
+  }
+}
