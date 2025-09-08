@@ -1,0 +1,167 @@
+version: '3.8'
+
+services:
+  # MySQL数据库
+  mysql:
+    image: mysql:8.0
+    container_name: mall-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: mall
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - mall-network
+
+  # Redis缓存
+  redis:
+    image: redis:7-alpine
+    container_name: mall-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - mall-network
+
+  # 用户服务
+  user-service:
+    build:
+      context: .
+      dockerfile: ./apps/user-service/Dockerfile
+    container_name: mall-user-service
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - DB_DATABASE=mall_user
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "7001:7001"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mall-network
+
+  # 商品服务
+  product-service:
+    build:
+      context: .
+      dockerfile: ./apps/product-service/Dockerfile
+    container_name: mall-product-service
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - DB_DATABASE=mall_product
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "7002:7002"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mall-network
+
+  # 订单服务
+  order-service:
+    build:
+      context: .
+      dockerfile: ./apps/order-service/Dockerfile
+    container_name: mall-order-service
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - DB_DATABASE=mall_order
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "7003:7003"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mall-network
+
+  # 支付服务
+  payment-service:
+    build:
+      context: .
+      dockerfile: ./apps/payment-service/Dockerfile
+    container_name: mall-payment-service
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_USERNAME=root
+      - DB_PASSWORD=password
+      - DB_DATABASE=mall_payment
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    ports:
+      - "7004:7004"
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - mall-network
+
+  # API网关
+  gateway:
+    build:
+      context: .
+      dockerfile: ./apps/gateway/Dockerfile
+    container_name: mall-gateway
+    environment:
+      - NODE_ENV=production
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - USER_SERVICE_URL=http://user-service:7001
+      - PRODUCT_SERVICE_URL=http://product-service:7002
+      - ORDER_SERVICE_URL=http://order-service:7003
+      - PAYMENT_SERVICE_URL=http://payment-service:7004
+    ports:
+      - "8000:8000"
+    depends_on:
+      - user-service
+      - product-service
+      - order-service
+      - payment-service
+    networks:
+      - mall-network
+
+  # Web前端
+  web-app:
+    build:
+      context: .
+      dockerfile: ./apps/web-app/Dockerfile
+    container_name: mall-web-app
+    environment:
+      - API_BASE_URL=http://gateway:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
+    networks:
+      - mall-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  mall-network:
+    driver: bridge

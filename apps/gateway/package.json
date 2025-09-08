@@ -1,0 +1,34 @@
+{
+  "name": "gateway",
+  "version": "1.0.0",
+  "description": "API网关",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development midway-bin dev --ts --port=8000",
+    "build": "midway-bin build",
+    "start": "node dist/index.js",
+    "test": "midway-bin test --ts",
+    "lint": "eslint src --ext .ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@midwayjs/bootstrap": "^3.12.0",
+    "@midwayjs/core": "^3.12.0",
+    "@midwayjs/decorator": "^3.12.0",
+    "@midwayjs/koa": "^3.12.0",
+    "@midwayjs/logger": "^3.1.0",
+    "@midwayjs/redis": "^3.12.0",
+    "@midwayjs/jwt": "^3.12.0",
+    "@midwayjs/validate": "^3.12.0",
+    "@mall/shared-types": "workspace:*",
+    "axios": "^1.5.0",
+    "http-proxy-middleware": "^2.0.6"
+  },
+  "devDependencies": {
+    "@midwayjs/cli": "^2.0.0",
+    "@midwayjs/mock": "^3.12.0",
+    "@types/node": "^20.0.0",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.0.0"
+  }
+}

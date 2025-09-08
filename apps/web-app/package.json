@@ -1,0 +1,30 @@
+{
+  "name": "web-app",
+  "version": "1.0.0",
+  "description": "商城Web端应用",
+  "private": true,
+  "scripts": {
+    "build": "umi build",
+    "dev": "umi dev --port=12000 --host=0.0.0.0",
+    "postinstall": "umi setup",
+    "setup": "umi setup",
+    "start": "npm run dev",
+    "lint": "umi lint",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.0.0",
+    "@ant-design/pro-components": "^2.6.0",
+    "@mall/shared-types": "workspace:*",
+    "@umijs/max": "^4.0.0",
+    "antd": "^5.0.0",
+    "axios": "^1.5.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
